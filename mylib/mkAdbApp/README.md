@@ -14,6 +14,9 @@ in {
       name = "com.aniplex.fategrandorder.en";
       crop = "1080:1920:0:278";
       title = "Fate/Grand Order";
+      extraOptions = [
+        "--video-codec=h264"
+      ];
     })
     (mkAdbApp {
       ...
@@ -35,6 +38,8 @@ The `mkAdbApp` module takes two arguments, `pkgs` and an attribute set of app pr
   <dd>The screen area to crop to, handy for letterboxed games. The value is passed directly to the scrcpy <code>--crop</code> argument.</dd>
   <dt><code>title</code></dt>
   <dd>The title of the application window.</dd>
+  <dt><code>extraOptions</code></dt>
+  <dd>An array of additional options to pass to scrcpy.</dd>
 </dl>
 
 #### 
