@@ -3,7 +3,7 @@
 	nixpkgs.config.allowUnfree = true;
 
 	environment = {
-		variables = {
+		sessionVariables = {
 			BROWSER = "librewolf";
 		};
 		systemPackages =
