@@ -61,12 +61,19 @@ in
 
 	xdg.portal = {
 		enable = true;
+		xdgOpenUsePortal = true;
 		config.common.default = "wlr";
-		wlr.enable = true;
-		wlr.settings.screencast = {
-			chooser_type = "simple";
-			chooser_cmd = "${pkgs.slurp}/bin/slurp -f %o -or";
+		wlr = {
+			enable = true;
+			settings.screencast = {
+				chooser_type = "simple";
+				chooser_cmd = "${pkgs.slurp}/bin/slurp -f %o -or";
+			};
 		};
+		extraPortals = with pkgs; [
+			xdg-desktop-portal-gtk
+			xdg-desktop-portal-wlr
+		];
 	};
 	services.gnome.gnome-keyring.enable = true;
 	programs.seahorse.enable = true;
