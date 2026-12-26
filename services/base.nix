@@ -16,7 +16,6 @@ in {
 		./develop.nix
 		./android.nix
 		./graphics.nix
-		# ./3dprinting.nix
 	];
 
 	networking = mkDefault {
