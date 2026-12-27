@@ -10,7 +10,6 @@ in {
 
 		./login.nix
 		./emulatedSystems.nix
-		./fonts.nix
 		./sway.nix
 		./desktop-apps.nix
 		./graphics.nix
@@ -90,6 +89,7 @@ in {
 			{ vendor = "3837"; } # mchose
 			{ vendor = "3434"; } # keychron
 		];
+		fonts.enable = myDefault true;
 	};
 
 	services = {
