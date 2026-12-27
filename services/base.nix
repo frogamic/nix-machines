@@ -13,7 +13,6 @@ in {
 		./fonts.nix
 		./sway.nix
 		./desktop-apps.nix
-		./android.nix
 		./graphics.nix
 	];
 
@@ -79,6 +78,7 @@ in {
 	];
 
 	mine = {
+		android.enable = myDefault true;
 		containers.enable = myDefault true;
 		development = {
 			enable = myDefault true;
