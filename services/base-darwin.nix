@@ -18,6 +18,8 @@ in
 			"${config.homebrew.prefix}/bin"
 		];
 		systemPackages = with pkgs; [
+			gitFull
+			git-lfs
 			yq-go
 			jq
 			yj
@@ -61,6 +63,7 @@ in
 
 	programs = {
 		gnupg.agent.enable = mkDefault true;
+		vim.enable = mkDefault true;
 
 		zsh = {
 			interactiveShellInit = mkAfter ''

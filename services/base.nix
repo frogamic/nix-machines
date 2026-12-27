@@ -1,5 +1,5 @@
 { lib, pkgs, config, ... } : let
-	inherit (lib) mkDefault;
+	myDefault = (import ../lib).mkDefault;
 in {
 
 	imports = [
@@ -13,22 +13,26 @@ in {
 		./fonts.nix
 		./sway.nix
 		./desktop-apps.nix
-		./develop.nix
 		./android.nix
 		./graphics.nix
 	];
 
-	networking = mkDefault {
+	networking = myDefault {
 		useDHCP = true;
 		useNetworkd = true;
 	};
 
 	boot = {
 		supportedFilesystems = [ "ntfs" ];
-		kernelPackages = mkDefault pkgs.linuxPackages_latest;
+		kernelPackages = myDefault pkgs.linuxPackages_latest;
 	};
 
 	programs = {
+		git.enable = true;
+		vim = {
+			enable = true;
+			defaultEditor = true;
+		};
 		gnupg.agent.enable = true;
 		fzf = {
 			fuzzyCompletion = true;
@@ -75,8 +79,12 @@ in {
 	];
 
 	mine = {
-		containers.enable = true;
-		development.hardware.enable = true;
+		containers.enable = myDefault true;
+		development = {
+			enable = myDefault true;
+			infra.enable = myDefault true;
+			hardware.enable = myDefault true;
+		};
 		hardware.udev-hidraw-rules = [
 			{ vendor = "2dc8"; } # 8bitdo
 			{ vendor = "3837"; } # mchose
@@ -86,7 +94,7 @@ in {
 
 	services = {
 		fwupd.enable = true;
-		btrfs.autoScrub.enable = mkDefault (
+		btrfs.autoScrub.enable = myDefault (
 			lib.lists.any
 				(x: x.fsType == "btrfs")
 				(lib.attrsets.attrValues config.fileSystems)
@@ -94,7 +102,7 @@ in {
 	};
 
 	nix.settings.auto-optimise-store = true;
-	system.stateVersion = mkDefault "26.05"; # Did you read the comment?
+	system.stateVersion = myDefault "26.05"; # Did you read the comment?
 
 	users.users.root.openssh.authorizedKeys.keys = [
 		"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL8rVaDV6tjSjVTrigsVnanK7rPf4FHl4qMpHSeO2j9b dominic@enlil"

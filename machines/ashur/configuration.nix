@@ -17,10 +17,40 @@
 		kubernetes-helm
 		# kubescape
 		kustomize
-	]
-		++ ((import ../../services/develop.nix { inherit pkgs; }).environment.systemPackages)
-		++ ((import ../../services/aws.nix { inherit pkgs; }).environment.systemPackages)
-	;
+
+		python3Packages.cfn-lint
+		stable.aws-sam-cli
+		awscli2
+		ssm-session-manager-plugin
+
+		python3
+		perl
+		powershell
+
+		nodejs
+		nodenv
+		yarn
+
+		go
+		gopls
+
+		rustc
+		rustfmt
+		cargo
+		clippy
+
+		gcc
+		gnumake
+
+		morph
+		deploy-rs
+
+		terraform
+		tenv
+		terraform-ls
+		tofu-ls
+		terraform-docs
+	];
 
 	homebrew.casks = [
 		"visual-studio-code"
