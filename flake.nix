@@ -17,7 +17,13 @@
 			url = "github:nix-community/disko/v1.13.0";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
-		impermanence.url = "github:nix-community/impermanence";
+		impermanence = {
+			url = "github:nix-community/impermanence";
+			inputs = {
+				nixpkgs.follows = "nixpkgs";
+				home-manager.follows = "";
+			};
+		};
 		nix-index-database = {
 			url = "github:nix-community/nix-index-database";
 			inputs.nixpkgs.follows = "nixpkgs";
@@ -31,7 +37,10 @@
 		};
 		dotfiles = {
 			url = "github:frogamic/dotfiles";
-			inputs.nixpkgs.follows = "nixpkgs";
+			inputs = {
+				nixpkgs.follows = "nixpkgs";
+				flake-utils.follows = "flake-utils";
+			};
 		};
 	};
 
