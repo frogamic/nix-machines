@@ -53,6 +53,7 @@
 					withImports
 					withInputs
 					noImports
+					extraChannels
 				];
 			};
 			withInputs = {
@@ -67,6 +68,20 @@
 			};
 			withImports = {
 				imports = import ./modules;
+			};
+			extraChannels = { config, ... }: {
+				nixpkgs.overlays = [ (
+					final: prev: let
+							args = {
+								inherit (prev.stdenv.hostPlatform) system;
+								inherit (config.nixpkgs) config;
+							};
+						in with inputs; {
+							stable = import nixpkgs-stable args;
+							master = import nixpkgs-master args;
+							frogamic = import nixpkgs-frogamic args;
+						}
+				) ];
 			};
 			noImports = {
 				nixpkgs.overlays = [
@@ -88,9 +103,6 @@
 		};
 
 		overlays.default = final: prev: {
-			stable = inputs.nixpkgs-stable.legacyPackages."${prev.stdenv.hostPlatform.system}";
-			master = inputs.nixpkgs-master.legacyPackages."${prev.stdenv.hostPlatform.system}";
-			frogamic = inputs.nixpkgs-frogamic.legacyPackages."${prev.stdenv.hostPlatform.system}";
 			myPkgs = self.packages."${prev.stdenv.hostPlatform.system}";
 		};
 
@@ -125,6 +137,7 @@
 					modules = config.modules ++ [
 						inputs.nix-index-database.darwinModules.nix-index
 						self.nixosModules.noImports
+						self.nixosModules.extraChannels
 					];
 				})
 			);

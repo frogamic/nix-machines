@@ -12,8 +12,14 @@ in
 	};
 
 	config = mkIf cfg.enable {
-		# Required for Discord and Chromium
-		nixpkgs.config.allowUnfree = true;
+
+		nixpkgs.config.allowUnfreePackages = [
+			"discord"
+			"discord-unwrapped"
+			"discord-canary"
+			"discord-canary-unwrapped"
+			"obsidian"
+		];
 
 		environment = {
 			sessionVariables = {

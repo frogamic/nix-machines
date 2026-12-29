@@ -19,7 +19,11 @@ in
 
 	config = mkIf cfg.enable {
 
-		nixpkgs.config.allowUnfree = true;
+		nixpkgs.config.allowUnfreePackages = [
+			"steam"
+			"steam-unwrapped"
+			"steamcmd"
+		];
 
 		environment.systemPackages = with pkgs; [
 			winetricks
