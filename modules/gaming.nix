@@ -1,13 +1,7 @@
 { config, lib, pkgs, ... }:
 let
 	inherit (lib) mkBefore mkIf mkEnableOption mkOption optionals types;
-
-	mkDisableOption = name: mkOption {
-		default = true;
-		example = false;
-		description = "Whether to enable ${name}";
-		type = types.bool;
-	};
+	inherit (mylib) mkDisableOption;
 
 	cfg = config.mine.gaming;
 in
