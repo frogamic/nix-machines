@@ -12,7 +12,6 @@ in {
 		./emulatedSystems.nix
 		./sway.nix
 		./desktop-apps.nix
-		./graphics.nix
 	];
 
 	networking = myDefault {
@@ -77,6 +76,9 @@ in {
 	];
 
 	mine = {
+		programs = {
+			graphics.enable = myDefault true;
+		};
 		android.enable = myDefault true;
 		containers.enable = myDefault true;
 		development = {
