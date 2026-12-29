@@ -1,7 +1,7 @@
-{ lib, config, pkgs, ... }:
+{ config, lib, myLib, pkgs, ... }:
 
 let
-	inherit (pkgs.mylib) mkDisableOption myDefault;
+	inherit (myLib) mkDisableOption myDefault;
 	inherit (lib) mkIf mkOption optionals types;
 	cfg = config.mine.tty-login;
 in

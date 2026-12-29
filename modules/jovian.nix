@@ -1,7 +1,7 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, myLib, ... }:
 let
 	inherit (lib) mkEnableOption mkIf;
-	inherit (pkgs.mylib) myDefault;
+	inherit (myLib) myDefault;
 	cfg = config.mine.jovian;
 in
 {
@@ -15,7 +15,7 @@ in
 				enable = true;
 				autoStart = false;
 				desktopSession = "plasma";
-				user = lib.myDefault config.users.users.me.name;
+				user = myDefault config.users.users.me.name;
 			};
 			steamos = {
 				useSteamOSConfig = false;

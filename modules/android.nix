@@ -19,7 +19,7 @@ in
 			android-tools
 			scrcpy
 
-			(mylib.mkAdbApp {
+			(myPkgs.mkAdbApp {
 				bin="adbscreen";
 				extraOptions = [
 					"--max-size=1440"

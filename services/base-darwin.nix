@@ -1,7 +1,7 @@
-{ pkgs, lib, config, ... }:
+{ config, lib, myLib, pkgs, ... }:
 let
 	inherit (lib) mkAfter;
-	inherit (pkgs.mylib) myDefault;
+	inherit (myLib) myDefault;
 	upgradeScript = ''
 		${config.nix.package.out}/bin/nix-env --profile /nix/var/nix/profiles/system --delete-generations +5
 		${config.nix.package.out}/bin/nix-collect-garbage --quiet

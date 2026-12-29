@@ -1,6 +1,6 @@
-{ lib, pkgs, config, ... }:
+{ config, lib, myLib, pkgs, ... }:
 let
-	inherit (pkgs.mylib) myDefault;
+	inherit (myLib) myDefault;
 in
 {
 

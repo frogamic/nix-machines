@@ -91,11 +91,10 @@
 			stable = inputs.nixpkgs-stable.legacyPackages."${prev.stdenv.hostPlatform.system}";
 			master = inputs.nixpkgs-master.legacyPackages."${prev.stdenv.hostPlatform.system}";
 			frogamic = inputs.nixpkgs-frogamic.legacyPackages."${prev.stdenv.hostPlatform.system}";
-			mylib = import ./mylib prev;
-			mypkgs = self.packages."${prev.stdenv.hostPlatform.system}";
+			myPkgs = self.packages."${prev.stdenv.hostPlatform.system}";
 		};
 
-		lib = import ./lib;
+		lib = import ./mylib nixpkgs.lib;
 
 		nixosConfigurations = nixpkgs.lib.genAttrs
 			(self.lib.getMachines machineFolder "linux")
@@ -104,6 +103,7 @@
 					config = (import (machineFolder + "/${name}"));
 				in
 				nixpkgs.lib.nixosSystem (config // {
+					specialArgs.myLib = self.lib;
 					modules = config.modules ++ [
 						self.nixosModules.default
 						{ networking.hostName = self.lib.myDefault name; }
@@ -118,6 +118,7 @@
 					config = (import (machineFolder + "/${name}"));
 				in
 				inputs.darwin.lib.darwinSystem (config // {
+					specialArgs.myLib = self.lib;
 					inputs = {
 						inherit (inputs) darwin nixpkgs;
 					};

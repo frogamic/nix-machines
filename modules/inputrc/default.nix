@@ -1,7 +1,7 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, myLib, ... }:
 	let
 		inherit (lib) mkIf mkOption types;
-		inherit (pkgs.mylib) myDefault;
+		inherit (myLib) myDefault;
 		cfg = config.environment.inputrc;
 	in
 	{

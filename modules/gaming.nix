@@ -1,7 +1,7 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, myLib, pkgs, ... }:
 let
 	inherit (lib) mkBefore mkIf mkEnableOption mkOption optionals types;
-	inherit (mylib) mkDisableOption;
+	inherit (myLib) mkDisableOption;
 
 	cfg = config.mine.gaming;
 in

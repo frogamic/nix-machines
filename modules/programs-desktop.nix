@@ -1,8 +1,8 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, myLib, pkgs, ... }:
 
 let
 	inherit (lib) mkIf mkEnableOption;
-	inherit (pkgs.mylib) myDefault;
+	inherit (myLib) myDefault;
 	cfg = config.mine.programs.desktop;
 in
 

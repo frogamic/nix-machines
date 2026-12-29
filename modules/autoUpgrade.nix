@@ -1,7 +1,7 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, myLib, pkgs, ... }:
 let
 	inherit (lib) mkIf mkEnableOption mkOption types;
-	inherit (pkgs.mylib) myDefault;
+	inherit (myLib) myDefault;
 
 	cfg = config.mine.autoUpgrade;
 in

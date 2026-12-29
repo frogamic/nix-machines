@@ -1,8 +1,8 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, myLib, pkgs, ... }:
 
 let
 	inherit (lib) mkBefore mkIf mkEnableOption mkOption types;
-	inherit (mylib) mkDisableOption;
+	inherit (myLib) mkDisableOption;
 
 	cfg = config.mine.hardware.amdgpu;
 in

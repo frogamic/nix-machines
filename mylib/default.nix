@@ -1,7 +1,12 @@
-nixpkgs:
+nixlib:
 
 let
-	lib = import ../lib;
+	inherit (builtins) baseNameOf listToAttrs;
+	inherit (nixlib) removeSuffix;
+	inherit (purelib) importableToAttrs;
+
+	purelib = import ../lib;
+	mylib = importableToAttrs ./. (file: import file nixlib);
 in
 
-lib // lib.callAllPackages nixpkgs ./. {}
+purelib // mylib

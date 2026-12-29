@@ -36,7 +36,7 @@
 
 	programs.lm_sensors = {
 		enable = true;
-		package = pkgs.mypkgs.lm_sensors;
+		package = pkgs.myPkgs.lm_sensors;
 		kernelModules = [
 			"jc42"
 			"nct6687"

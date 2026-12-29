@@ -82,7 +82,7 @@
 
 	services = {
 		libinput.touchpad.middleEmulation = false;
-		xserver.xkb.options = pkgs.mylib.mkDefault "altwin:prtsc_rwin";
+		xserver.xkb.options = "altwin:prtsc_rwin";
 	};
 	hardware.trackpoint = {
 		enable = true;

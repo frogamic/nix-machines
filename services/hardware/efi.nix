@@ -1,6 +1,6 @@
-{ lib, pkgs, ... }:
+{ myLib, ... }:
 let
-	inherit (pkgs.mylib) myDefault;
+	inherit (myLib) myDefault;
 in
 rec {
 	boot.loader.efi = {
@@ -8,6 +8,6 @@ rec {
 		efiSysMountPoint = "/efi";
 	};
 	fileSystems."${boot.loader.efi.efiSysMountPoint}" = {
-		fsType = lib.myDefault "vfat";
+		fsType = myDefault "vfat";
 	};
 }

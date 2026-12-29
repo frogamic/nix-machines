@@ -1,8 +1,8 @@
-{ lib, pkgs, ... }:
+{ myLib, ... }:
 let
-	inherit (pkgs.mylib) myDefault;
+	inherit (myLib) myDefault;
 in
 {
-	boot.kernel.sysctl."vm.swappiness" = lib.myDefault 1;
-	services.fstrim.enable = lib.myDefault true;
+	boot.kernel.sysctl."vm.swappiness" = myDefault 1;
+	services.fstrim.enable = myDefault true;
 }

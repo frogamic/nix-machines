@@ -1,8 +1,8 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, myLib, pkgs, ... }:
 
 let
 	inherit (lib) mkIf mkEnableOption optionals optionalAttrs;
-	inherit (pkgs.mylib) myDefault mkDisableOption;
+	inherit (myLib) myDefault mkDisableOption;
 	cfg = config.mine.wm.sway;
 in
 {
@@ -99,7 +99,7 @@ in
 				[[ "$(tty)" != '/dev/tty1' ]] || pidof sway > /dev/null || exec sway
 			'';
 			etc = let
-				mkConfig = pkgs.mylib.mkConfig ../config config.networking.hostName;
+				mkConfig = pkgs.myPkgs.mkConfig ../config config.networking.hostName;
 			in {
 				"sway/config".source = (mkConfig "sway" variables);
 				"xdg/swayidle/config".source = (mkConfig "swayidle" {});

@@ -1,6 +1,6 @@
-{ pkgs, ... }:
+{ myLib, ... }:
 let
-	inherit (pkgs.mylib) myDefault;
+	inherit (myLib) myDefault;
 in
 {
 	services.openssh = {

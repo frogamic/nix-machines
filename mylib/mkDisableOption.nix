@@ -1,5 +1,4 @@
-{ lib }:
-name: lib.mkOption {
+lib: name: lib.mkOption {
 	default = true;
 	example = false;
 	description = "Whether to enable ${name}";
