@@ -1,6 +1,7 @@
 { pkgs, lib, config, ... }:
 let
-	inherit (lib) mkDefault mkAfter;
+	inherit (lib) mkAfter;
+	inherit (pkgs.mylib) myDefault;
 	upgradeScript = ''
 		${config.nix.package.out}/bin/nix-env --profile /nix/var/nix/profiles/system --delete-generations +5
 		${config.nix.package.out}/bin/nix-collect-garbage --quiet
@@ -51,19 +52,19 @@ in
 	nixpkgs.config.allowUnfree = true;
 
 	homebrew = {
-		enable = mkDefault true;
+		enable = myDefault true;
 		onActivation = {
-			cleanup = mkDefault "uninstall";
-			upgrade = mkDefault true;
-			autoUpdate = mkDefault true;
+			cleanup = myDefault "uninstall";
+			upgrade = myDefault true;
+			autoUpdate = myDefault true;
 		};
-		global.autoUpdate = mkDefault false;
+		global.autoUpdate = myDefault false;
 		casks = [ "bluesnooze" ];
 	};
 
 	programs = {
-		gnupg.agent.enable = mkDefault true;
-		vim.enable = mkDefault true;
+		gnupg.agent.enable = myDefault true;
+		vim.enable = myDefault true;
 
 		zsh = {
 			interactiveShellInit = mkAfter ''
@@ -81,20 +82,20 @@ in
 	nix = {
 		enable = true;
 		settings = {
-			trusted-users = mkDefault [
+			trusted-users = myDefault [
 				"@admin"
 			];
-			experimental-features = mkDefault ["nix-command" "flakes"];
+			experimental-features = myDefault ["nix-command" "flakes"];
 		};
 		gc = {
-			automatic = mkDefault true;
+			automatic = myDefault true;
 		};
 	};
 
 	system = {
 		keyboard = {
-			enableKeyMapping = mkDefault true;
-			remapCapsLockToEscape = mkDefault true;
+			enableKeyMapping = myDefault true;
+			remapCapsLockToEscape = myDefault true;
 		};
 		defaults.CustomUserPreferences.NSGlobalDomain = {
 			# Tighten up the menubar icon spacing
@@ -117,5 +118,5 @@ in
 		};
 	};
 
-	security.pam.services.sudo_local.touchIdAuth = mkDefault true;
+	security.pam.services.sudo_local.touchIdAuth = myDefault true;
 }

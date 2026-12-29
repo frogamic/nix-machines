@@ -1,7 +1,7 @@
-{ lib, config, ... }:
+{ lib, config, pkgs, ... }:
 
 let
-	myDefault = (import ../lib).mkDefault;
+	inherit (pkgs.mylib) myDefault;
 in
 
 {

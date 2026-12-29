@@ -1,6 +1,7 @@
-{ lib, config, ... }:
+{ config, lib, pkgs, ... }:
 	let
-		inherit (lib) mkDefault mkIf mkOption types;
+		inherit (lib) mkIf mkOption types;
+		inherit (pkgs.mylib) myDefault;
 		cfg = config.environment.inputrc;
 	in
 	{
@@ -13,6 +14,6 @@
 		};
 
 		config = mkIf (cfg.extraConfig != "") {
-			environment.etc.inputrc.text = mkDefault ((builtins.readFile ./inputrc) + cfg.extraConfig);
+			environment.etc.inputrc.text = myDefault ((builtins.readFile ./inputrc) + cfg.extraConfig);
 		};
 	}

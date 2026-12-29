@@ -1,8 +1,9 @@
 { config, lib, pkgs, ... }:
-	let
-		inherit (lib) mkEnableOption mkIf;
-		cfg = config.mine.jovian;
-	in
+let
+	inherit (lib) mkEnableOption mkIf;
+	inherit (pkgs.mylib) myDefault;
+	cfg = config.mine.jovian;
+in
 {
 	options.mine.jovian = {
 		enable = mkEnableOption "Jovian-nix steam-os like experience";
@@ -14,7 +15,7 @@
 				enable = true;
 				autoStart = false;
 				desktopSession = "plasma";
-				user = lib.mkDefault config.users.users.me.name;
+				user = lib.myDefault config.users.users.me.name;
 			};
 			steamos = {
 				useSteamOSConfig = false;

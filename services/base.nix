@@ -1,6 +1,8 @@
-{ lib, pkgs, config, ... } : let
-	myDefault = (import ../lib).mkDefault;
-in {
+{ lib, pkgs, config, ... }:
+let
+	inherit (pkgs.mylib) myDefault;
+in
+{
 
 	imports = [
 		../users/me.nix

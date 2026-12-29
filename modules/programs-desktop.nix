@@ -2,7 +2,7 @@
 
 let
 	inherit (lib) mkIf mkEnableOption;
-	myDefault = (import ../lib).mkDefault;
+	inherit (pkgs.mylib) myDefault;
 	cfg = config.mine.programs.desktop;
 in
 

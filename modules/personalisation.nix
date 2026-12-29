@@ -1,6 +1,6 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 let
-	myDefault = (import ../lib).mkDefault;
+	inherit (pkgs.mylib) myDefault;
 in
 {
 	programs.zsh = {

@@ -106,7 +106,7 @@
 				nixpkgs.lib.nixosSystem (config // {
 					modules = config.modules ++ [
 						self.nixosModules.default
-						{ networking.hostName = self.lib.mkDefault name; }
+						{ networking.hostName = self.lib.myDefault name; }
 					];
 				})
 			);
