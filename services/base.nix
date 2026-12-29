@@ -12,7 +12,6 @@ in
 
 		./login.nix
 		./emulatedSystems.nix
-		./sway.nix
 	];
 
 	networking = myDefault {
@@ -81,6 +80,7 @@ in
 			desktop.enable = myDefault true;
 			graphics.enable = myDefault true;
 		};
+		wm.sway.enable = myDefault true;
 		android.enable = myDefault true;
 		containers.enable = myDefault true;
 		development = {
