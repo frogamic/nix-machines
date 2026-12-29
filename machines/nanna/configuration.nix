@@ -8,8 +8,6 @@
 		../../services/hardware/bluetooth.nix
 		../../services/hardware/sound.nix
 		../../services/hardware/secureboot.nix
-
-		../../services/base.nix
 	];
 
 	mine = {

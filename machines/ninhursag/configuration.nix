@@ -10,8 +10,6 @@
 		../../services/hardware/fingerprint.nix
 		../../services/hardware/secureboot.nix
 		../../services/hardware/rtl-sdr.nix
-
-		../../services/base.nix
 	];
 
 	mine = {

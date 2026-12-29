@@ -99,7 +99,7 @@ in
 				[[ "$(tty)" != '/dev/tty1' ]] || pidof sway > /dev/null || exec sway
 			'';
 			etc = let
-				mkConfig = pkgs.myPkgs.mkConfig ../config config.networking.hostName;
+				mkConfig = pkgs.myPkgs.mkConfig config.mine.configDir config.networking.hostName;
 			in {
 				"sway/config".source = (mkConfig "sway" variables);
 				"xdg/swayidle/config".source = (mkConfig "swayidle" {});
