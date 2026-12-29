@@ -11,7 +11,6 @@ in {
 		./login.nix
 		./emulatedSystems.nix
 		./sway.nix
-		./desktop-apps.nix
 	];
 
 	networking = myDefault {
@@ -77,6 +76,7 @@ in {
 
 	mine = {
 		programs = {
+			desktop.enable = myDefault true;
 			graphics.enable = myDefault true;
 		};
 		android.enable = myDefault true;
