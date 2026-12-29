@@ -10,7 +10,6 @@ in
 		./hardware/nitrokey.nix
 		./hardware/flipper.nix
 
-		./login.nix
 		./emulatedSystems.nix
 	];
 
