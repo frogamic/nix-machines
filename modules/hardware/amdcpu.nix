@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ cfg, config, lib, pkgs, ... }:
 
 let
 	inherit (lib) getExe mkIf mkEnableOption mkOption optional optionals types;
@@ -12,12 +12,10 @@ let
 		hash = "sha256-wOecovXSFdzE4XmUQB7glT773LbuoCH73dOXmC8bQMQ=";
 	};
 	ryzen-smu-cli = pkgs.callPackage "${ryzen-smu-cli-src}/package.nix" { linuxPackages = config.boot.kernelPackages; };
-
-	cfg = config.mine.hardware.amdcpu;
 in
 
 {
-	options.mine.hardware.amdcpu = with types; {
+	options = with types; {
 		enable = mkEnableOption "AMD CPU defaults";
 		voltageOffset = mkOption {
 			default = 0;
@@ -44,7 +42,7 @@ in
 			] ++ optional doVOffset ryzen-smu;
 		};
 
-		programs.lm_sensors = {
+		mine.programs.lm_sensors = {
 			config = ''
 chip "zenpower-pci-*"
 	label temp1 "CPU die"

@@ -1,12 +1,11 @@
-{ config, lib, pkgs, ... }:
+{ cfg, lib, pkgs, ... }:
 
 let
 	inherit (lib) mkIf mkEnableOption optional optionals;
-	cfg = config.mine.development;
 in
 
 {
-	options.mine.development = {
+	options = {
 		enable = mkEnableOption "Standard devtool installation";
 	};
 

@@ -1,19 +1,18 @@
-{ config, lib, pkgs, ... }:
+{ cfg, lib, pkgs, ... }:
 
 let
 	inherit (lib) mkIf mkEnableOption optional optionals;
-	cfg = config.mine.development.hardware;
 in
 
 {
-	options.mine.development.hardware = {
+	options = {
 		enable = mkEnableOption "Standard hardware devtool installation";
 	};
 
 	config = mkIf cfg.enable {
 		environment.systemPackages = (with pkgs; [
 			dfu-util
-			platformio
+			stable.platformio
 		]);
 
 		programs.flashrom.enable = true;

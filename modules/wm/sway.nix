@@ -1,12 +1,11 @@
-{ config, lib, myLib, pkgs, ... }:
+{ cfg, config, lib, myLib, pkgs, ... }:
 
 let
 	inherit (lib) mkIf mkEnableOption optionals optionalAttrs;
 	inherit (myLib) myDefault mkDisableOption;
-	cfg = config.mine.wm.sway;
 in
 {
-	options.mine.wm.sway = {
+	options = {
 		enable = mkEnableOption "SwayWM with defaults";
 		waybar.enable = mkDisableOption "waybar system bar";
 	};
@@ -57,9 +56,9 @@ in
 					pavucontrol
 					pamixer
 					pulseaudio
-					(writeScriptBin "pacycle" (builtins.readFile ../bin/pacycle))
-					(writeScriptBin "sway-screenshot" (builtins.readFile ../bin/sway-screenshot))
-					(writeScriptBin "sleep-if-battery" (builtins.readFile ../bin/sleep-if-battery))
+					(writeScriptBin "pacycle" (builtins.readFile ../../bin/pacycle))
+					(writeScriptBin "sway-screenshot" (builtins.readFile ../../bin/sway-screenshot))
+					(writeScriptBin "sleep-if-battery" (builtins.readFile ../../bin/sleep-if-battery))
 				]) ++ (optionals cfg.waybar.enable [
 					pkgs.waybar
 				]);
@@ -106,7 +105,7 @@ in
 				"xdg/shikane/config.toml".source = (mkConfig "shikane" {});
 				"xdg/mako/config".source = (mkConfig "mako" {});
 				"xdg/wob/wob.ini".source = (mkConfig "wob.ini" {});
-				"sway/wallpaper.png".source = ../config/wallpaper.png;
+				"sway/wallpaper.png".source = ../../config/wallpaper.png;
 			} // optionalAttrs cfg.waybar.enable {
 				"xdg/waybar/config".source = (mkConfig "waybar" {});
 				"xdg/waybar/style.css".source = (mkConfig "waybar.css" {});

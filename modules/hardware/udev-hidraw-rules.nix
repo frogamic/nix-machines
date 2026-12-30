@@ -1,16 +1,14 @@
-{ config, lib, pkgs, ... }:
+{ cfg, lib, pkgs, ... }:
 
 let
 	inherit (lib) length mkOption optionals singleton types;
 	inherit (builtins) filter concatStringsSep;
 
 	maybePrefix = prefix: maybeStr: if maybeStr == null then null else ''${prefix}"${maybeStr}"'';
-
-	cfg = config.mine.hardware.udev-hidraw-rules;
 in
 
 {
-	options.mine.hardware.udev-hidraw-rules = mkOption {
+	options = mkOption {
 		description = "A list of udev rules to add uaccess to devices";
 		type = with types; listOf (submodule {
 			options = {

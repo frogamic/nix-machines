@@ -67,7 +67,7 @@
 				];
 			};
 			withImports = {
-				imports = import ./modules;
+				imports = [ (self.lib.getAllModules { baseDir = ./modules; namespace = "mine"; }) ];
 			};
 			extraChannels = { config, ... }: {
 				nixpkgs.overlays = [ (

@@ -1,11 +1,9 @@
-{ config, lib, pkgs, ... }:
+{ cfg, lib, pkgs, ... }:
 let
 	inherit (lib) mkIf optionals mkEnableOption mkOption types;
-
-	cfg = config.programs.lm_sensors;
 in
 {
-	options.programs.lm_sensors = {
+	options = {
 
 		enable = mkEnableOption "lm_sensors: tools for reading hardware sensors";
 

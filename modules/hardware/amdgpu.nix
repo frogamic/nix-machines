@@ -1,14 +1,12 @@
-{ config, lib, myLib, pkgs, ... }:
+{ cfg, lib, myLib, pkgs, ... }:
 
 let
 	inherit (lib) mkBefore mkIf mkEnableOption mkOption types;
 	inherit (myLib) mkDisableOption;
-
-	cfg = config.mine.hardware.amdgpu;
 in
 
 {
-	options.mine.hardware.amdgpu = {
+	options = {
 
 		enable = mkEnableOption "AMDGPU driver with defaults";
 
@@ -29,7 +27,7 @@ in
 			amdgpu_top
 		];
 
-		programs.lm_sensors.config = ''
+		mine.programs.lm_sensors.config = ''
 chip "amdgpu-pci-*"
 	label temp1 "GPU Edge"
 	label temp2 "GPU Hotspot"
@@ -68,7 +66,7 @@ chip "amdgpu-pci-*"
 
 		};
 
-		impermanence.persistence.user.directories = [
+		mine.impermanence.persistence.user.directories = [
 			".cache/radv_builtin_shaders"
 		];
 

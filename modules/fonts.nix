@@ -1,12 +1,11 @@
-{ config, lib, pkgs, ... }:
+{ cfg, lib, pkgs, ... }:
 
 let
 	inherit (lib) mkIf mkEnableOption;
-	cfg = config.mine.fonts;
 in
 
 {
-	options.mine.fonts = {
+	options = {
 		enable = mkEnableOption "default fonts";
 	};
 

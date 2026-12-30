@@ -1,12 +1,11 @@
-{ config, lib, pkgs, ... }:
+{ cfg, lib, pkgs, ... }:
 
 let
 	inherit (lib) mkIf mkEnableOption;
-	cfg = config.mine.programs.graphics;
 in
 
 {
-	options.mine.programs.graphics = {
+	options = {
 		enable = mkEnableOption "standard graphics app suite";
 	};
 
@@ -24,7 +23,7 @@ in
 			"image/x-xcf" = "gimp.desktop";
 		};
 
-		impermanence.persistence.user = {
+		mine.impermanence.persistence.user = {
 			files = [
 				".config/kritadisplayrc"
 				".config/kritarc"

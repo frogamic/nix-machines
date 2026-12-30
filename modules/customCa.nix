@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ cfg, config, lib, ... }:
 
 let
 	inherit (lib) mkIf mkEnableOption;
@@ -13,11 +13,9 @@ let
 		HTTPLIB2_CA_CERTS = caBundle; # Python httplib2 library
 		GRPC_DEFAULT_SSL_ROOTS_FILE_PATH = caBundle; # GRPC
 	};
-
-	cfg = config.mine.forceCustomCa;
 in
 {
-	options.mine.forceCustomCa = mkEnableOption "ca bundle path injection into relevant environment variables";
+	options = mkEnableOption "ca bundle path injection into relevant environment variables";
 
 	config = mkIf cfg {
 		nix.envVars = vars;

@@ -1,11 +1,10 @@
-{ config, lib, myLib, ... }:
+{ cfg, config, lib, myLib, ... }:
 let
 	inherit (lib) mkEnableOption mkIf;
 	inherit (myLib) myDefault;
-	cfg = config.mine.jovian;
 in
 {
-	options.mine.jovian = {
+	options = {
 		enable = mkEnableOption "Jovian-nix steam-os like experience";
 	};
 

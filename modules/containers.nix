@@ -1,11 +1,10 @@
-{ config, lib, pkgs, ... }:
+{ cfg, config, lib, pkgs, ... }:
 
 let
 	inherit (lib) mkIf mkEnableOption mkOption types;
-	cfg = config.mine.containers;
 in
 {
-	options.mine.containers = {
+	options = {
 		enable = mkEnableOption "container support";
 
 		registries = mkOption {

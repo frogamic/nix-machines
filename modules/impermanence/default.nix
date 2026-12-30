@@ -1,12 +1,10 @@
-{ pkgs, lib, config, ... }:
+{ cfg, pkgs, lib, ... }:
 let
 	inherit (builtins) listToAttrs readFile;
 	inherit (lib) mkEnableOption mkIf mkOption types;
-
-	cfg = config.impermanence;
 in
 {
-	options.impermanence = with types; {
+	options = with types; {
 
 		enable = mkEnableOption "Enables impermanence module";
 

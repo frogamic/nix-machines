@@ -1,12 +1,10 @@
-{ config, lib, myLib, pkgs, ... }:
+{ cfg, config, lib, myLib, pkgs, ... }:
 let
 	inherit (lib) mkBefore mkIf mkEnableOption mkOption optionals types;
 	inherit (myLib) mkDisableOption;
-
-	cfg = config.mine.gaming;
 in
 {
-	options.mine.gaming = {
+	options = {
 		enable = mkEnableOption "gaming defaults";
 		heroic.enable = mkDisableOption "Heroic launcher";
 		mangohud.enable = mkDisableOption "Mangohud overlay";
@@ -55,7 +53,7 @@ in
 
 		hardware.steam-hardware.enable = cfg.steam.hardware.enable;
 
-		impermanence.persistence.user.directories = [
+		mine.impermanence.persistence.user.directories = [
 			".local/share/vulkan"
 			".cache/mesa_shader_cache"
 		] ++ (optionals cfg.steam.enable [

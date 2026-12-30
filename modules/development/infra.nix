@@ -1,12 +1,11 @@
-{ config, lib, pkgs, ... }:
+{ cfg, lib, pkgs, ... }:
 
 let
 	inherit (lib) mkIf mkEnableOption;
-	cfg = config.mine.development.infra;
 in
 
 {
-	options.mine.development.infra = {
+	options = {
 		enable = mkEnableOption "Standard infrastructure devtool installation";
 	};
 
@@ -26,7 +25,7 @@ in
 			ssm-session-manager-plugin
 		]);
 
-		impermanence.persistence.user.directories = [
+		mine.impermanence.persistence.user.directories = [
 			".aws"
 			".tenv"
 		];

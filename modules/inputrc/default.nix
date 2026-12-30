@@ -1,11 +1,10 @@
-{ config, lib, myLib, ... }:
+{ cfg, lib, myLib, ... }:
 	let
 		inherit (lib) mkIf mkOption types;
 		inherit (myLib) myDefault;
-		cfg = config.environment.inputrc;
 	in
 	{
-		options.environment.inputrc.extraConfig = mkOption {
+		options.extraConfig = mkOption {
 			default = "";
 			description = ''
 				Extra config to be appended to the /etc/inputrc file

@@ -32,7 +32,7 @@ in
 		};
 	};
 
-	impermanence.persistence.user = {
+	mine.impermanence.persistence.user = {
 		directories = [
 			".cache/zsh"
 			".local/share/zsh"

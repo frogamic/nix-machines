@@ -47,7 +47,7 @@
 		};
 	};
 
-	impermanence = {
+	mine.impermanence = {
 		enable = false;
 		rootFileSystem = {
 			btrfsSubvolume = "impermanent_root";
@@ -70,7 +70,7 @@
 
 	networking.networkmanager.enable = true;
 
-	impermanence.persistence.files = [
+	mine.impermanence.persistence.files = [
 		"/etc/wpa_supplicant.conf"
 	];
 }

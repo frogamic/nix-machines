@@ -1,13 +1,12 @@
-{ config, lib, myLib, pkgs, ... }:
+{ cfg, config, lib, myLib, pkgs, ... }:
 
 let
 	inherit (myLib) mkDisableOption myDefault;
 	inherit (lib) mkIf mkOption optionals types;
-	cfg = config.mine.tty-login;
 in
 
 {
-	options.mine.tty-login = {
+	options = {
 		enable = mkDisableOption "customised tty login";
 		autouser = {
 			enable = mkDisableOption "automatically initiate login";

@@ -1,10 +1,9 @@
-{ config, lib, ... }:
+{ cfg, lib, ... }:
 let
 	inherit (lib) mkEnableOption mkIf;
-	cfg = config.mine.rgb;
 in
 {
-	options.mine.rgb = {
+	options = {
 		enable = mkEnableOption "RGB lighting control";
 	};
 

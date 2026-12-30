@@ -32,7 +32,7 @@
 		];
 	};
 
-	programs.lm_sensors = {
+	mine.programs.lm_sensors = {
 		enable = true;
 		package = pkgs.myPkgs.lm_sensors;
 		kernelModules = [
@@ -60,7 +60,7 @@
 		};
 	};
 
-	impermanence = {
+	mine.impermanence = {
 		enable = false;
 		rootFileSystem = {
 			btrfsSubvolume = "impermanent_root";

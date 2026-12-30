@@ -1,13 +1,12 @@
-{ config, lib, myLib, pkgs, ... }:
+{ cfg, lib, myLib, pkgs, ... }:
 
 let
 	inherit (lib) mkIf mkEnableOption;
 	inherit (myLib) myDefault;
-	cfg = config.mine.programs.desktop;
 in
 
 {
-	options.mine.programs.desktop = {
+	options = {
 		enable = mkEnableOption "standard desktop app suite";
 	};
 
@@ -93,7 +92,7 @@ in
 
 		services.tumbler.enable = true;
 
-		impermanence.persistence = {
+		mine.impermanence.persistence = {
 			user = {
 				directories = [
 					".librewolf"

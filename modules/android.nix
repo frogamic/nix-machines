@@ -1,12 +1,11 @@
-{ config, lib, pkgs, ... }:
+{ cfg, lib, pkgs, ... }:
 
 let
 	inherit (lib) mkIf mkEnableOption;
-	cfg = config.mine.android;
 in
 
 {
-	options.mine.android = {
+	options = {
 		enable = mkEnableOption "useful android utilities";
 	};
 
@@ -38,7 +37,7 @@ in
 			'')
 		];
 
-		impermanence.persistence.user.directories = [
+		mine.impermanence.persistence.user.directories = [
 			".android"
 		];
 	};
