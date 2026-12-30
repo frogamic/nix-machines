@@ -1,3 +1,0 @@
-{ ... }: {
-	hardware.flipperzero.enable = true;
-}

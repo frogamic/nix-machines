@@ -1,19 +1,14 @@
 { config, pkgs, lib, ... } : {
 	imports = [
 		./disko.nix
-
-		../../services/hardware/efi.nix
-		../../services/hardware/ssd.nix
-		../../services/hardware/laptop.nix
-		../../services/hardware/bluetooth.nix
-		../../services/hardware/sound.nix
-		../../services/hardware/secureboot.nix
 	];
 
 	mine = {
 		hardware = {
 			amdgpu.enable = true;
 			amdcpu.enable = true;
+			secureboot.enable = true;
+			laptop.enable = true;
 		};
 		autoUpgrade.enable = true;
 		jovian.enable = true;

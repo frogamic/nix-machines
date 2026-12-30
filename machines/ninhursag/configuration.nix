@@ -1,21 +1,17 @@
 { config, pkgs, lib, ... } : {
 	imports = [
 		./disko.nix
-
-		../../services/hardware/efi.nix
-		../../services/hardware/ssd.nix
-		../../services/hardware/laptop.nix
-		../../services/hardware/bluetooth.nix
-		../../services/hardware/sound.nix
-		../../services/hardware/fingerprint.nix
-		../../services/hardware/secureboot.nix
-		../../services/hardware/rtl-sdr.nix
 	];
 
 	mine = {
 		hardware = {
 			amdgpu.enable = true;
 			amdcpu.enable = true;
+			laptop.enable = true;
+			fingerprint.enable = true;
+			secureboot.enable = true;
+			rtl-sdr.enable = true;
+			apple-superdrive.enable = true;
 		};
 		autoUpgrade.enable = true;
 		gaming.enable = true;

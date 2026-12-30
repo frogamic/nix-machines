@@ -1,16 +1,11 @@
 { config, pkgs, lib, ... } : {
 	imports = [
 		./disko.nix
-
-		../../services/hardware/efi.nix
-		../../services/hardware/ssd.nix
-		../../services/hardware/bluetooth.nix
-		../../services/hardware/sound.nix
-		../../services/hardware/secureboot.nix
 	];
 
 	mine = {
 		hardware = {
+			secureboot.enable = true;
 			amdgpu = {
 				enable = true;
 				enableOverdrive  = false;
