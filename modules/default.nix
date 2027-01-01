@@ -112,7 +112,12 @@ in
 			);
 		};
 
-		nix.settings.auto-optimise-store = myDefault true;
+		nix.settings = {
+			auto-optimise-store = myDefault true;
+			extra-substituters = [ "https://nix-community.cachix.org" ];
+			extra-trusted-public-keys = "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=";
+		};
+
 		system.stateVersion = myDefault "26.05"; # Did you read the comment?
 
 		users.users.root.openssh.authorizedKeys.keys = [
